@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة الإيجاز | ملخصات واقتباسات</title>
+    
+    <link rel="stylesheet" href="styles.css"> 
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+</head>
+<body>
+
+
+    <header>
+        <div class="logo" data-i18n="logo" tabindex="0" aria-label="مكتبة الإيجاز"><i class="fas fa-book-open" aria-hidden="true"></i> الإيجاز</div>
+        <div class="controls">
+            <div class="search-box" aria-label="بحث">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="text" id="searchInput" placeholder="ابحث..." data-i18n-placeholder="search_placeholder" aria-label="بحث">
+            </div>
+            <select id="langSwitcher" aria-label="تغيير اللغة" style="margin-left: 1rem; padding: 0.3rem 0.6rem; border-radius: 5px;">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+            </select>
+            <button class="burger-btn" id="burgerBtn" aria-label="فتح القائمة"><i class="fas fa-bars" aria-hidden="true"></i></button>
+        </div>
+    </header>
+
+
+    <section class="hero-section">
+        <i class="fas fa-crown hero-icon"></i>
+        <h1 class="hero-title" data-i18n="hero_title">لسنا الوحيدين، لكننا الأفضل</h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">نختصر عليك المسافات، ونمنحك زبدة الفكر الإنساني في سطور.</p>
+    </section>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3 data-i18n="menu">القائمة</h3>
+            <i class="fas fa-times close-sidebar" id="closeSidebar"></i>
+        </div>
+        <ul class="sidebar-links">
+            <li><a onclick="closeMenu(); window.scrollTo(0,0)"><i class="fas fa-home"></i> <span data-i18n="home">الرئيسية</span></a></li>
+            <li><a href="#trendingSection" onclick="closeMenu()"><i class="fas fa-fire"></i> <span data-i18n="trending">الأكثر قراءة</span></a></li>
+            <li><a href="summaries.html"><i class="fas fa-book"></i> <span data-i18n="summaries_title">ملخصات الكتب</span></a></li>
+            <li><div class="sidebar-action" onclick="applySideFilter('favorites')"><i class="fas fa-heart" style="color: #e74c3c;"></i> <span data-i18n="favorites">مفضلتي</span></div></li>
+            <li style="margin-top: 15px; border-top: 1px solid #eee; padding-top:15px; color:var(--text-light); font-size:0.9rem;" data-i18n="categories">التصنيفات</li>
+            <li><div class="sidebar-action" onclick="applySideFilter('all')"><i class="fas fa-th-large"></i> <span data-i18n="all_books">جميع الكتب</span></div></li>
+            <li><div class="sidebar-action" onclick="applySideFilter('تطوير الذات')"><i class="fas fa-brain"></i> <span data-i18n="self_dev">تطوير الذات</span></div></li>
+            <li><div class="sidebar-action" onclick="applySideFilter('أعمال')"><i class="fas fa-briefcase"></i> <span data-i18n="business">أعمال</span></div></li>
+            <li><div class="sidebar-action" onclick="applySideFilter('روايات')"><i class="fas fa-book"></i> <span data-i18n="novels">روايات</span></div></li>
+        </ul>
+        <div class="theme-switch-wrapper" id="sidebarThemeToggle"><span data-i18n="night_mode">الوضع الليلي</span><i class="fas fa-moon"></i></div>
+    </aside>
+
+    <div class="section-header" id="trendingSection">
+        <i class="fas fa-fire-alt"></i>
+        <h2 data-i18n="trending">الأكثر قراءة</h2>
+    </div>
+    <section class="trending-container" id="trendingContainer"></section>
+
+    <div class="section-header">
+        <i class="fas fa-quote-right"></i>
+        <h2 data-i18n="quotes">مقتطفات خالدة</h2>
+    </div>
+    <section class="quotes-container" id="quotesContainer"></section>
+
+    <section class="filters">
+        <button class="filter-btn active" data-filter="all" data-i18n="all">الكل</button>
+        <button class="filter-btn" data-filter="favorites" data-i18n="favorites">المفضلة ❤️</button>
+        <button class="filter-btn" data-filter="تطوير الذات" data-i18n="self_dev">تطوير الذات</button>
+        <button class="filter-btn" data-filter="أعمال" data-i18n="business">أعمال</button>
+        <button class="filter-btn" data-filter="روايات" data-i18n="novels">روايات</button>
+        <button class="filter-btn" data-filter="إسلامية" data-i18n="islamic">كتب إسلامية</button>
+    </section>
+
+
+
+    <main class="books-container" id="booksContainer"></main>
+
+    <!-- Islamic Books Section -->
+    <section class="islamic-section" id="islamicSection">
+        <div class="section-header">
+            <i class="fas fa-mosque"></i>
+            <h2 data-i18n="islamic">كتب إسلامية</h2>
+        </div>
+        <div class="books-container" id="islamicBooksContainer"></div>
+    </section>
+
+
+    <!-- Quiz Section will appear here -->
+    <section class="quiz-section" id="quizSection">
+        <div class="section-header">
+            <i class="fas fa-question-circle"></i>
+            <h2 data-i18n="quiz_title">اختبر معلوماتك</h2>
+        </div>
+        <div class="quiz-intro">
+            <p data-i18n="quiz_desc">اختبر معلوماتك حول الكتب والملخصات بطريقة ممتعة!</p>
+            <button class="quiz-btn" id="startQuizBtn" data-i18n="start_quiz">ابدأ الاختبار</button>
+        </div>
+        <div id="quizContainer" style="margin-top:1.5rem;"></div>
+    </section>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <i class="fas fa-times close-modal" id="closeModal"></i>
+            <div class="modal-header">
+                <h2 id="modalTitle" style="margin-bottom: 5px;"></h2>
+                <p id="modalAuthor" style="color:var(--text-light); font-size:0.9rem;"></p>
+            </div>
+            <div class="modal-body" id="modalText" style="line-height:1.8; margin-top:15px;"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" data-i18n="toast_success">تمت العملية بنجاح</div>
+
+        <footer>
+            <div class="footer-social">
+                <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p data-i18n="footer">جميع الحقوق محفوظة &copy; 2023</p>
+        </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
